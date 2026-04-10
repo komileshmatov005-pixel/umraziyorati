@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taklifnoma</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        :root { --gold: #d4af37; --text: #1a1a1a; }
+        body, html { margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; background-image: url('fon-asosiy.jpg'); background-size: cover; background-attachment: fixed; color: var(--text); overflow-x: hidden; }
+
+        /* TIL O'ZGARTIRGICH */
+        .lang-switcher { position: fixed; top: 10px; right: 10px; z-index: 10000; display: none; }
+        .lang-switcher button { background: var(--gold); color: white; border: none; padding: 8px 15px; cursor: pointer; font-weight: bold; border-radius: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+        /* KONVERT */
+        #envelope-wrapper { position: fixed; inset: 0; background-image: url('fon-konvert.jpg'); background-size: cover; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: 1.5s; }
+        .seal-circle { width: 140px; height: 140px; border: 3px solid var(--gold); border-radius: 50%; background: white; cursor: pointer; animation: pulse 2s infinite; display: flex; justify-content: center; align-items: center; }
+        .seal-circle img { width: 90%; height: 90%; border-radius: 50%; object-fit: cover; }
+
+        /* ASOSIY QISM */
+        #main-content { display: none; text-align: center; padding-top: 60px; }
+        .card { max-width: 480px; margin: 20px auto; background: rgba(255, 255, 255, 0.95); padding: 30px 15px; border: 1px solid var(--gold); box-shadow: 0 10px 20px rgba(0,0,0,0.1); backdrop-filter: blur(5px); }
+        
+        .round-img { width: 180px; height: 180px; border-radius: 50%; border: 4px solid var(--gold); object-fit: cover; margin: 10px auto; }
+        .names { font-family: 'Cinzel Decorative'; font-size: 1.6rem; margin: 15px 0; }
+
+        /* SLAYDER */
+        .swiper { width: 100%; max-width: 450px; height: 320px; margin: 20px auto; }
+        .swiper-slide img { width: 100%; height: 100%; object-fit: cover; border: 5px solid white; }
+
+        /* TAYMER */
+        .timer-grid { display: flex; justify-content: center; gap: 10px; }
+        .t-item { border: 1px solid var(--gold); padding: 10px; min-width: 60px; background: white; }
+        .t-item span { display: block; font-size: 1.3rem; font-weight: bold; color: var(--gold); }
+
+        .btn-map { display: inline-block; padding: 12px 25px; background: var(--gold); color: white; text-decoration: none; margin-top: 15px; font-weight: bold; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <div class="lang-switcher" id="switcher">
+        <button onclick="toggleLang()" id="langBtn">KRILL</button>
+    </div>
+
+    <div id="envelope-wrapper">
+        <div class="seal-circle" onclick="start()">
+            <img src="seal.png" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2913/2913454.png'">
+        </div>
+        <p style="margin-top:20px; color:var(--gold); font-weight:bold; letter-spacing:2px;" id="openText">LUTFAN OCHING</p>
+    </div>
+
+    <div id="main-content">
+        
+        <div class="card" data-aos="fade-up">
+            <div style="color:var(--gold); font-size:1.1rem; font-weight:bold;" class="txt" data-lt="Bismillahir Rohmanir Rohim" data-kr="Бисмиллаҳир Роҳманир Роҳийм">Bismillahir Rohmanir Rohim</div>
+            <img src="1000126481.jpg" class="round-img" alt="Duo">
+            <h1 class="names">RAIM BOBO VA <br> HOJI ONAMIZ</h1>
+            <p class="txt" style="line-height:1.6;" 
+               data-lt="Allohning inoyati ila muqaddas Umra safarlarini ado etib qaytgan qadrdonlarimiz sharafiga yoziladigan dasturxonimiz uzra siz azizlarni kutib qolamiz."
+               data-kr="Аллоҳнинг инояти ила муқаддас Умра сафарларини адо этиб қайтган қадрдонларимиз шарафига ёзиладиган дастурхонимиз узра сиз азизларни кутиб қоламиз.">
+               Allohning inoyati ila muqaddas Umra safarlarini ado etib qaytgan qadrdonlarimiz sharafiga yoziladigan dasturxonimiz uzra siz azizlarni kutib qolamiz.
+            </p>
+            <h3 style="color:var(--gold);" class="txt" data-lt="27-DEKABR | 12:00 DA" data-kr="27-ДЕКАБР | 12:00 ДА">27-DEKABR | 12:00 DA</h3>
+        </div>
+
+        <div class="swiper mySwiper" data-aos="fade-up">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><img src="gal1.jpg"></div>
+                <div class="swiper-slide"><img src="gal2.jpg"></div>
+                <div class="swiper-slide"><img src="gal3.jpg"></div>
+                <div class="swiper-slide"><img src="gal4.jpg"></div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+
+        <div class="card" data-aos="fade-up">
+            <img src="restaurant-icon.jpg" style="width:100%; border-radius:5px;" alt="Ideal SS">
+            <h3 class="names">"IDEAL SS" SAROYI</h3>
+            <p class="txt" data-lt="Sho'rchi tumani, Surxondaryo" data-kr="Шўрчи тумани, Сурхондарё">Sho'rchi tumani, Surxondaryo</p>
+            <a href="https://maps.google.com" class="btn-map txt" data-lt="XARITADAN KO'RISH" data-kr="ХАРИТАДАН КЎРИШ">XARITADAN KO'RISH</a>
+        </div>
+
+        <div class="card" data-aos="zoom-in">
+            <p class="txt" data-lt="MAROSIMGAGCHA QOLDI:" data-kr="МАРОСИМГАЧА ҚОЛДИ:">MAROSIMGAGCHA QOLDI:</p>
+            <div class="timer-grid">
+                <div class="t-item"><span id="days">00</span><small class="txt" data-lt="Kun" data-kr="Кун">Kun</small></div>
+                <div class="t-item"><span id="hours">00</span><small class="txt" data-lt="Soat" data-kr="Соат">Soat</small></div>
+                <div class="t-item"><span id="mins">00</span><small class="txt" data-lt="Daq" data-kr="Дақ">Daq</small></div>
+            </div>
+        </div>
+
+        <img src="makka.jpg" style="width:100%; max-width:480px; margin-top:20px; border-top:4px solid var(--gold);">
+        
+        <h2 class="names txt" style="color:var(--gold); padding:40px 0;" data-lt="SIZNI KUTIB QOLAMIZ" data-kr="СИЗНИ КУТИБ ҚОЛАМИЗ">SIZNI KUTIB QOLAMIZ</h2>
+    </div>
+
+    <audio id="muzika" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <script>
+        let currentLang = 'LT';
+
+        function start() {
+            document.getElementById('envelope-wrapper').style.transform = 'translateY(-100vh)';
+            document.getElementById('main-content').style.display = 'block';
+            document.getElementById('switcher').style.display = 'block';
+            document.getElementById('muzika').play().catch(e => {});
+            AOS.init({ duration: 1000, once: true });
+            
+            new Swiper(".mySwiper", {
+                effect: "coverflow",
+                grabCursor: true,
+                centeredSlides: true,
+                slidesPerView: "auto",
+                coverflowEffect: { rotate: 50, stretch: 0, depth: 100, modifier: 1, slideShadows: true },
+                pagination: { el: ".swiper-pagination" },
+            });
+            setInterval(updateTimer, 1000);
+        }
+
+        function toggleLang() {
+            const texts = document.querySelectorAll('.txt');
+            const btn = document.getElementById('langBtn');
+            const openT = document.getElementById('openText');
+            
+            if (currentLang === 'LT') {
+                texts.forEach(t => t.innerText = t.getAttribute('data-kr'));
+                btn.innerText = "LOTIN";
+                openT.innerText = "ЛУТФАН ОЧИНГ";
+                currentLang = 'KR';
+            } else {
+                texts.forEach(t => t.innerText = t.getAttribute('data-lt'));
+                btn.innerText = "KRILL";
+                openT.innerText = "LUTFAN OCHING";
+                currentLang = 'LT';
+            }
+        }
+
+        function updateTimer() {
+            const target = new Date("December 27, 2026 12:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = target - now;
+            if (diff > 0) {
+                document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('mins').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            }
+        }
+    </script>
+</body>
+</html>
